@@ -1,0 +1,44 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Minesweeeper";
+}
+<html>
+
+
+    <body>
+        <h1>Minesweeper Board</h1>
+        @* <ul>
+            <li><a href="/custom">Go to Custom Page</a></li>
+            <li><a href="/custom-route">Go to Custom Route</a></li>
+        </ul> *@
+        <ul>
+            @* @foreach (var post in Model.Board) *@
+            @* { *@
+                <li>
+                    @* <h2>@post.Title</h2> *@
+                    @* <p>@post.Content</p> *@
+                    @* <p><small>@post.CreatedAt.ToShortDateString()</small></p> *@
+                    <p>@Model.Board.MineNumber</p>
+                    <table class="button-grid">
+                        <p>@for (int i = 0; i < Model.Board.Tiles.GetLength(0); i++) {
+                            <tr>
+                                @for (int j = 0; j < Model.Board.Tiles.GetLength(1); j++){
+                                    @if (Model.Board.Tiles[i,j] < 0 ){
+                                            <td><button type="button" class="my-button" onclick="this.classList.toggle('is-clicked'); this.textContent = 'M';"></button></td>
+                                    }
+                                    else {
+                                            <td><button type="button" class="my-button" onclick="this.textContent = @Model.Board.Tiles[i,j]"></button></td>
+                                    }
+                                    
+                                }
+                            </tr>
+                        }
+                        </p>
+                    </table>
+                </li>
+            @* } *@
+
+        </ul>
+    </body>
+</html>
